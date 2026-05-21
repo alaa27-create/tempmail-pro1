@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempMail Pro - بريد مؤقت آمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --bg: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.6);
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: rgba(0, 0, 0, 0.1);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            -webkit-text-fill-color: var(--primary);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-glass);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .email-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .email-display {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        [data-theme="light"] .email-display {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .email-display.active {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .email-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            flex: 1;
+            color: var(--text);
+            word-break: break-all;
+        }
+
+        .email-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-glass);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .inbox-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .inbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .inbox-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .inbox-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .refresh-btn {
+            animation: none;
+        }
+
+        .refresh-btn.spinning {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .email-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .email-item {
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-item::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .email-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .email-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .email-item.unread::after {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+        }
+
+        .email-sender-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .email-content {
+            min-width: 0;
+        }
+
+        .email-sender {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .email-subject {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .email-time {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            margin-top: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .modal-body {
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .modal-body h4 {
+            color: var(--text);
+            margin: 1rem 0 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .email-item {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .email-time {
+                text-align: left;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-glass) 25%, var(--border) 50%, var(--bg-glass) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--warning);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .timer i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            TempMail Pro
+        </div>
+        <div class="nav-controls">
+            <button class="btn-icon" onclick="toggleTheme()" title="تبديل الوضع">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+            <button class="btn-icon" onclick="changeLang()" title="English">
+                <i class="fas fa-globe"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>بريد مؤقت <span>آمن وسريع</span></h1>
+            <p>أنشئ عنوان بريد إلكتروني وهمي في ثوانٍ. استلم الرسائل فوراً بدون تسجيل أو إعطاء بياناتك الشخصية.</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-display" id="emailDisplay">
+                <span class="email-text" id="emailText">انقر على الزر لإنشاء بريد...</span>
+                <div class="email-actions">
+                    <button class="btn-icon" onclick="copyEmail()" title="نسخ">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="generateEmail()">
+                    <i class="fas fa-magic"></i>
+                    إنشاء بريد جديد
+                </button>
+                <button class="btn btn-secondary" onclick="refreshInbox()">
+                    <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                    تحديث الصندوق
+                </button>
+                <button class="btn btn-secondary" onclick="deleteEmail()">
+                    <i class="fas fa-trash"></i>
+                    حذف البريد
+                </button>
+            </div>
+
+            <div style="margin-top: 1rem; text-align: center;">
+                <div class="timer" id="timer" style="display: none;">
+                    <i class="fas fa-clock"></i>
+                    <span>ينتهي خلال: <span id="countdown">10:00</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+                <div class="stat-value" id="statEmails">0</div>
+                <div class="stat-label">رسائل مستلمة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">حماية الخصوصية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                <div class="stat-value">∞</div>
+                <div class="stat-label">سرعة فورية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-secret"></i></div>
+                <div class="stat-value">0</div>
+                <div class="stat-label">بيانات مطلوبة</div>
+            </div>
+        </div>
+
+        <div class="inbox-section">
+            <div class="inbox-header">
+                <div class="inbox-title">
+                    <i class="fas fa-inbox"></i>
+                    صندوق الوارد
+                    <span class="badge" id="emailCount">0</span>
+                </div>
+                <div class="inbox-actions">
+                    <button class="btn-icon refresh-btn" onclick="refreshInbox()" title="تحديث">
+                        <i class="fas fa-sync-alt" id="headerRefreshIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="email-list" id="emailList">
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>الصندوق فارغ</h3>
+                    <p>ستظهر الرسائل الواردة هنا فور استلامها</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-ghost"></i></div>
+                <div class="feature-title">مجهول الهوية</div>
+                <div class="feature-desc">لا نطلب أي معلومات شخصية. استخدم البريد فوراً بدون تسجيل أو تسجيل دخول.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+                <div class="feature-title">مدة محدودة</div>
+                <div class="feature-desc">البريد صالح لمدة 10 دقائق. بعدها يتم حذفه تلقائياً مع جميع الرسائل.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-code"></i></div>
+                <div class="feature-title">API متاح</div>
+                <div class="feature-desc">يمكن للمطورين استخدام واجهة برمجة التطبيقات لدمج الخدمة في مشاريعهم.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="feature-title">متجاوب تماماً</div>
+                <div class="feature-desc">يعمل على جميع الأجهزة بسلاسة. هاتف، تابلت، أو حاسوب.</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#" onclick="showModal('privacy')">سياسة الخصوصية</a>
+            <a href="#" onclick="showModal('terms')">شروط الاستخدام</a>
+            <a href="#" onclick="showModal('api')">API للمطورين</a>
+            <a href="#" onclick="showModal('contact')">تواصل معنا</a>
+        </div>
+        <p>TempMail Pro &copy; 2024 - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check"></i></div>
+        <span id="toastMsg">تم النسخ!</span>
+    </div>
+
+    <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">العنوان</div>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                المحتوى
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEmail = null;
+        let emails = [];
+        let countdownInterval = null;
+        let timeLeft = 600;
+        let isArabic = true;
+
+        const domains = ['tempmail.pro', 'mailtemp.org', 'fakemail.io', 'disposable.ml', 'tempinbox.com'];
+
+        const sampleSenders = [
+            { name: 'GitHub', email: 'noreply@github.com', subject: 'تأكيد إنشاء الحساب - رمز التحقق: 583921', avatar: 'GH' },
+            { name: 'Google', email: 'security@google.com', subject: 'تنبيه أمان: محاولة تسجيل دخول جديدة', avatar: 'G' },
+            { name: 'Facebook', email: 'updates@facebook.com', subject: 'لديك إشعار جديد على صفحتك', avatar: 'F' },
+            { name: 'Twitter', email: 'info@twitter.com', subject: 'تأكيد اشتراكك في النشرة البريدية', avatar: 'T' },
+            { name: 'Amazon', email: 'orders@amazon.com', subject: 'تم تأكيد طلبك #45231 - قيد التجهيز', avatar: 'A' },
+            { name: 'Netflix', email: 'info@netflix.com', subject: 'عرض خاص: شهر مجاني للأعضاء الجدد', avatar: 'N' },
+            { name: 'LinkedIn', email: 'messages@linkedin.com', subject: '5 أشخاص شاهدوا ملفك الشخصي هذا الأسبوع', avatar: 'LI' },
+            { name: 'Spotify', email: 'noreply@spotify.com', subject: 'إحصائيات الاستماع الشهرية متاحة الآن', avatar: 'S' }
+        ];
+
+        function generateEmail() {
+            const adjectives = ['swift', 'bright', 'cool', 'happy', 'lucky', 'smart', 'brave', 'calm'];
+            const nouns = ['tiger', 'eagle', 'panda', 'wolf', 'fox', 'bear', 'lion', 'hawk'];
+            const numbers = Math.floor(Math.random() * 9999);
+
+            const username = `${adjectives[Math.floor(Math.random() * adjectives.length)]}_${nouns[Math.floor(Math.random() * nouns.length)]}_${numbers}`;
+            const domain = domains[Math.floor(Math.random() * domains.length)];
+
+            currentEmail = `${username}@${domain}`;
+
+            document.getElementById('emailText').textContent = currentEmail;
+            document.getElementById('emailDisplay').classList.add('active');
+
+            timeLeft = 600;
+            startTimer();
+
+            emails = [];
+            renderInbox();
+
+            showToast('تم إنشاء البريد بنجاح!');
+
+            setTimeout(() => simulateIncomingEmail(), 3000);
+            setTimeout(() => simulateIncomingEmail(), 8000);
+            setTimeout(() => simulateIncomingEmail(), 15000);
+        }
+
+        function startTimer() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            document.getElementById('timer').style.display = 'flex';
+
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('countdown').textContent = 
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    deleteEmail();
+                    showToast('انتهت صلاحية البريد!');
+                }
+            }, 1000);
+        }
+
+        function copyEmail() {
+            if (!currentEmail) {
+                showToast('أنشئ بريداً أولاً!');
+                return;
+            }
+            navigator.clipboard.writeText(currentEmail).then(() => {
+                showToast('تم نسخ العنوان!');
+            });
+        }
+
+        function deleteEmail() {
+            currentEmail = null;
+            emails = [];
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            document.getElementById('emailText').textContent = 'انقر على الزر لإنشاء بريد...';
+            document.getElementById('emailDisplay').classList.remove('active');
+            document.getElementById('timer').style.display = 'none';
+            renderInbox();
+            showToast('تم حذف البريد');
+        }
+
+        function refreshInbox() {
+            const icon = document.getElementById('refreshIcon');
+            const headerIcon = document.getElementById('headerRefreshIcon');
+
+            icon.classList.add('spinning');
+            headerIcon.classList.add('spinning');
+
+            setTimeout(() => {
+                icon.classList.remove('spinning');
+                headerIcon.classList.remove('spinning');
+
+                if (Math.random() > 0.7 && currentEmail) {
+                    simulateIncomingEmail();
+                }
+
+                showToast('تم تحديث الصندوق');
+            }, 1000);
+        }
+
+        function simulateIncomingEmail() {
+            if (!currentEmail) return;
+
+            const sender = sampleSenders[Math.floor(Math.random() * sampleSenders.length)];
+            const email = {
+                id: Date.now(),
+                sender: sender.name,
+                email: sender.email,
+                subject: sender.subject,
+                avatar: sender.avatar,
+                time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
+                unread: true,
+                content: `مرحباً،
+
+هذه رسالة تجريبية من ${sender.name}.
+
+تم إرسالها إلى ${currentEmail}.
+
+يمكنك استخدام هذا البريد لتلقي رسائل التحقق والتسجيل بشكل آمن ومجهول.
+
+مع تحيات فريق TempMail Pro.`
+            };
+
+            emails.unshift(email);
+            renderInbox();
+            showToast(`رسالة جديدة من ${sender.name}`);
+
+            document.getElementById('statEmails').textContent = emails.length;
+        }
+
+        function renderInbox() {
+            const list = document.getElementById('emailList');
+            const count = document.getElementById('emailCount');
+
+            count.textContent = emails.length;
+
+            if (emails.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>الصندوق فارغ</h3>
+                        <p>ستظهر الرسائل الواردة هنا فور استلامها</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = emails.map(email => `
+                <div class="email-item ${email.unread ? 'unread' : ''}" onclick="openEmail(${email.id})">
+                    <div class="email-sender-avatar">${email.avatar}</div>
+                    <div class="email-content">
+                        <div class="email-sender">
+                            ${email.sender}
+                            <span style="color: var(--text-muted); font-weight: 400; font-size: 0.85rem;">&lt;${email.email}&gt;</span>
+                        </div>
+                        <div class="email-subject">${email.subject}</div>
+                    </div>
+                    <div class="email-time">${email.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function openEmail(id) {
+            const email = emails.find(e => e.id === id);
+            if (!email) return;
+
+            email.unread = false;
+            renderInbox();
+
+            document.getElementById('modalTitle').innerHTML = `<i class="fas fa-envelope-open"></i> ${email.subject}`;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="margin-bottom: 1rem; padding: 1rem; background: var(--bg-glass); border-radius: 12px;">
+                    <strong>المرسل:</strong> ${email.sender} &lt;${email.email}&gt;<br>
+                    <strong>الوقت:</strong> ${email.time}<br>
+                    <strong>المستلم:</strong> ${currentEmail}
+                </div>
+                <div style="white-space: pre-line; line-height: 1.8;">${email.content}</div>
+            `;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function showModal(type) {
+            const titles = {
+                privacy: 'سياسة الخصوصية',
+                terms: 'شروط الاستخدام',
+                api: 'API للمطورين',
+                contact: 'تواصل معنا'
+            };
+
+            const contents = {
+                privacy: `
+                    <h4>جمع البيانات</h4>
+                    <p>نحن لا نجمع أي بيانات شخصية. البريد المؤقت يتم إنشاؤه دون الحاجة إلى تسجيل أو تسجيل دخول.</p>
+                    <h4>حذف البيانات</h4>
+                    <p>جميع الرسائل والبيانات المرتبطة بها يتم حذفها تلقائياً بعد انتهاء صلاحية البريد (10 دقائق).</p>
+                    <h4>الكوكيز</h4>
+                    <p>نستخدم كوكيز ضرورية فقط لتحسين الأداء وتفضيلات الواجهة (الوضع الليلي/النهاري).</p>
+                `,
+                terms: `
+                    <h4>الاستخدام المسموح</h4>
+                    <p>يُسمح باستخدام الخدمة للأغراض القانونية فقط مثل التحقق من الحسابات وتلقي الرسائل المؤقتة.</p>
+                    <h4>الاستخدام المحظور</h4>
+                    <p>يُحظر استخدام الخدمة لأغراض احتيالية، إرسال رسائل مزعجة، أو أي نشاط غير قانوني.</p>
+                    <h4>المسؤولية</h4>
+                    <p>نحن غير مسؤولين عن محتوى الرسائل الواردة. المستخدم مسؤول عن استخدامه للخدمة.</p>
+                `,
+                api: `
+                    <h4>نقطة النهاية</h4>
+                    <p><code>POST /api/v1/generate</code> - إنشاء بريد جديد</p>
+                    <p><code>GET /api/v1/inbox/:email</code> - جلب الرسائل</p>
+                    <p><code>DELETE /api/v1/inbox/:email</code> - حذف البريد</p>
+                    <h4>مثال الاستخدام</h4>
+                    <pre style="background: var(--bg-glass); padding: 1rem; border-radius: 8px; overflow-x: auto;">
+fetch('https://api.tempmail.pro/v1/generate')
+  .then(res => res.json())
+  .then(data => console.log(data.email));</pre>
+                `,
+                contact: `
+                    <h4>البريد الإلكتروني</h4>
+                    <p>support@tempmail.pro</p>
+                    <h4>تويتر</h4>
+                    <p>@TempMailPro</p>
+                    <h4>GitHub</h4>
+                    <p>github.com/tempmail-pro</p>
+                `
+            };
+
+            document.getElementById('modalTitle').textContent = titles[type] || 'معلومات';
+            document.getElementById('modalBody').innerHTML = contents[type] || '';
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (!e || e.target.id === 'modal') {
+                document.getElementById('modal').classList.remove('active');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+
+            if (html.getAttribute('data-theme') === 'light') {
+                html.removeAttribute('data-theme');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+
+        function changeLang() {
+            isArabic = !isArabic;
+            showToast(isArabic ? 'تم التبديل للعربية' : 'Switched to English');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'c' && currentEmail) {
+                    e.preventDefault();
+                    copyEmail();
+                }
+                if (e.key === 'r') {
+                    e.preventDefault();
+                    refreshInbox();
+                }
+                if (e.key === 'n') {
+                    e.preventDefault();
+                    generateEmail();
+                }
+            }
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                toggleTheme();
+            }
+        });
+    </script>
+</body>
+</html>
